@@ -1,0 +1,11 @@
+{
+  "name": "indianoil-annual-report-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "pretest": "npm run build --workspace backend", "test": "node --test tests/unit/*.test.mjs",
+    "test:ingestion": "python -m unittest discover -s ingestion/tests"
+  }
+}
+

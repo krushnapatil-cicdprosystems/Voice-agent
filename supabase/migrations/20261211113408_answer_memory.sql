@@ -1,0 +1,10 @@
+CREATE SCHEMA copilot_private AUTHORIZATION postgres;
+CREATE TABLE copilot_private.answer_events (id uuid DEFAULT gen_random_uuid() NOT NULL, scope_key text NOT NULL, document_ids uuid[] NOT NULL, page_ids uuid[] NOT NULL, payload jsonb, vote smallint, voted_at timestamp with time zone, created_at timestamp with time zone DEFAULT clock_timestamp() NOT NULL);
+ALTER TABLE copilot_private.answer_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE copilot_private.answer_events ADD CONSTRAINT answer_events_pkey PRIMARY KEY (id);
+ALTER TABLE copilot_private.answer_events ADD CONSTRAINT answer_events_scope_key_check CHECK (length(scope_key) = 64);
+ALTER TABLE copilot_private.answer_events ADD CONSTRAINT answer_events_vote_check CHECK (vote = ANY (ARRAY['-1'::integer, 1]));
+CREATE INDEX answer_expiry_idx ON copilot_private.answer_events (created_at);
+CREATE INDEX answer_scope_idx ON copilot_private.answer_events (scope_key, created_at DESC);
+REVOKE ALL ON SCHEMA copilot_private FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON copilot_private.answer_events FROM PUBLIC, anon, authenticated;

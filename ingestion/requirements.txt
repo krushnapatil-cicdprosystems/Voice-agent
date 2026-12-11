@@ -1,0 +1,9 @@
+pymupdf>=1.25,<2
+docling>=2.15,<3
+pdfplumber>=0.11,<1
+pillow>=11,<12
+python-dotenv>=1,<2
+tenacity>=9,<10
+openai>=1.59,<2
+supabase>=2.11,<3
+rapidocr-onnxruntime==1.4.4
